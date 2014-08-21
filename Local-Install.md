@@ -264,6 +264,7 @@ export FANCRAWLCLIENTSECRET=abc123efg456hij789klm...
 export INSURIREDIRECT='http://localhost:3000/auth/instagram/callback'
 export MYSQLPASSWORD='password_used_for_mysql'
 export LOCALIP='127.0.0.1'
+export LOCAL='LOCAL'
 ```
 Once you are done we need to escape the insert mode by pressing the <kbd>esc</kbd> key. Now to save the file press and hold <kbd>shift</kbd> and punch in twice <kbd>z</kbd> repeatedly and you should be back out of the file and into your terminal.
 
