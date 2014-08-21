@@ -2,6 +2,7 @@
  - [Navigating in OSX terminal application](#navigating-in-osx-terminal-application)
  - [Cloning the repo](#cloning-the-repo)
  - [Installing the repo's dependencies](#installing-the-repos-dependencies)
+ - [Setting up a local MySQL database](#setting-up-a-local-mysql-database)
  - [Creating an Instagram API client and secret key](#creating-an-instagram-api-client-and-secret-key)
  - [Local environmental variable implementation of client and secret key](#local-environmental-variable-implementation-of-client-and-secret-key)
  - [Running FanCrawl locally](#running-fancrawl-locally)
@@ -59,6 +60,148 @@ sudo npm i
 
 This will download all the dependencies after you typed in your root password.
 If you do not have the root password try simply `npm i`.
+
+####Setting up a local MySQL database
+FanCrawl uses a MySQL database to store information from Instagram. The main package has already been downloaded from the dependencies section above, but we need to do a few more things:
+ - Secure it further with a better password
+ - Change the character sets so that it can take utf8mb4
+ - Propagate it with relevant database names and tables to keep the information organized
+
+
+Lets change the character sets so that it can take utf8mb4. Meaning that your database will be able to handle emoji icons etc from Instagram...
+
+To do so navigate to `/usr/local/etc/` and do an `ls` to see if there is a file called `my.cnf` existant.
+
+If there is then edit it using `vi my.cnf' otherwise lets create one by typing:
+```
+touch my.cnf
+```
+Once you have created one and you have to then run `vi my.cnf` to it edit the file and add the following to it by inserting text, which you can do by using the <kbd>i</kbd> button on your keyboard:
+```
+[client]
+default-character-set = utf8mb4
+
+[mysql]
+default-character-set = utf8mb4
+
+[mysqld]
+character-set-client-handshake = FALSE
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+```
+Once that has been inserted, you can escape this insertion mode by pressing the <kbd>esc</kbd> key. And to save the file press and hold <kbd>shift</kbd> and punch in twice <kbd>z</kbd>.
+
+You have just converted your database for funky character sets.
+
+Then lets go to your local repo directory in terminal.
+
+We need to add the right structure to the database by creating a database Name and a series of tables with their respective columns... sounds crazy right? Conveniently I have set up a file that has all of it ready to go called `schema.sql` which you should be able to see in the repo.
+
+You will only need to run this file once on set up after that your database will have the right structure.
+
+To do so run:
+```
+sudo mysql < schema.sql
+```
+or
+```
+mysql < schema.sql
+```
+If there is no error messages then you are all good.
+
+
+Lets protect this new structure by adding or changing the MySQL root password. To do so we need to get into MySQL and do it from there. But to get into MySQL we need to check that the MySQL local server is running and to do so you can run:
+
+```
+mysql.server status
+```
+if the result is `SUCCESS! MySQL running (01234)` then you are good! Other wise if it says `ERROR! MySQL is not running` then you will need to start it up by running:
+```
+mysql.server start 
+```
+And at that point you should get the following response:
+```
+Starting MySQL
+. SUCCESS! 
+```
+If you get anything else, then you are going to have to go through the interweb and troubleshoot your error.
+
+Now say that all went well, in terminal of your local repo, if you have no macbook password on your machine, type in:
+
+```
+mysql
+```
+which should take you into the MySQL! Where you will see something like:
+
+```
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 4
+Server version: 5.6.17 Homebrew
+
+Copyright (c) 2000, 2014, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> 
+```
+Otherwise if you do have a password use the following and enter your machines password
+```
+mysql --user=root mysql
+```
+if that failed try
+```
+sudo mysql --user=root mysql
+```
+
+Now you should be inside the MySQL if everything went well. If that is the case you will need to run the following commands one line at a time and changing the `new-password` to the password you want your MySQL to have:
+```
+update user set Password=PASSWORD('new-password') where user='root';
+flush privileges;
+exit;
+```
+You have just successfully added a root password to your MySQL!
+
+Lets verify that it worked properly.
+
+Go into your MySQL database again but this time by typing: 
+```
+mysql -u root -p fancrawl
+```
+It will prompt you for your MySQL root password and if you entered it right you will be inside MySQL directly into the fancrawl database.
+
+Lets see that our tables are there. To do so type `show tables;` and you should get something like this:
+```
++--------------------+
+| Tables_in_fancrawl |
++--------------------+
+| access_right       |
+| beta_followers     |
+| s_followed_by      |
+| s_following        |
++--------------------+
+```
+If that is the case then you successfully set up your database!
+
+One last step, currently FanCrawl uses an access_right table to check who can use it or not. And right now it is empty so no one can use it. You will need both your Instagram User Name and ID for security. You can find your Instagram User Name from within Instagram when you press the edit your profile button and is located right under your full name, and to look your ID up please do so from this website http://jelled.com/instagram/lookup-user-id 
+
+Now that you have your own data lets insert it into the access_right table.
+
+Still within MySQL type in:
+```
+insert into access_right SET fancrawl_username = 'your_user_name', fancrawl_instagram_id = 12345678;
+```
+And press return and if there is no error messages then you have successfully inserted those info in the table. You can check it by running:
+```
+select * from access_right;
+```
+And hopefully see your User Name and ID in there.
+
+Type `exit` to get out of MySQL. And you should be done with your local MySQL setup!
+
 
 ####Creating an Instagram API client and secret key
 This step is pretty straight forward to just go to http://instagram.com/developer/ and in there you sill see a **register your application** button, and in there you will see a **create a new client**. You will have to then write a dummy application name, in this case **FanCrawl** and a dummy description. 
