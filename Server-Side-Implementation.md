@@ -4,6 +4,7 @@
  - [Creating a hook to automatically deploy from server to server www directory](#creating-a-hook-to-automatically-deploy-from-server-to-server-www-directory)
  - [Local machine set up to push to the server](#local-machine-set-up-to-push-to-the-server)
  - [Server side dependency installation](#server-side-dependency-installation)
+ - [MySQL database installation and set up](#mysql-database-installation-and-set-up)
  - [Server side environment variables](#server-side-environment-variables)
  - [HTTP server addressing](#http-server-addressing)
  - [Getting Node.JS to keep on going](#getting-nodejs-to-keep-on-going)
@@ -115,7 +116,153 @@ Once npm has been successfully installed in **/var/www/fancrawl.io** folder run 
 npm i
 ```
 
-At this point all dependencies that is npm related should be installed
+At this point most dependencies that is npm related should be installed
+
+---
+##MySQL database installation and set up
+
+Similar to the local set up we will have to do the same thin but on the server side as this one is the live version accessible by everyone.
+
+Since we are using Ubuntu, we will have to install MySQL for that platform.
+
+So first thing we do is SSH into our server by running in terminal `ssh root@123.45.67.89` at which point we will be inside our server. And in there we will type the following:
+
+```
+aptitude install mysql-server mysql-client
+```
+This will install both the mysql server and client for you to run MySQL.
+
+Once that is done navigate to your repo's directory and in there you can check the status of it by running:
+```
+sudo service mysql status
+```
+You should have a response like
+```
+ * MySQL running (1254)
+```
+If not feel free to start it by running
+```
+sudo service mysql start
+```
+Magic!
+
+If this did not work please refer to this useful guide:
+http://xmodulo.com/2013/12/upgrade-mysql-server-debian-ubuntu.html
+
+Ok so now that your MySQL is running lets set it up.
+
+Lets change the character sets so that it can take utf8mb4. Meaning that your database will be able to handle emoji icons etc from Instagram...
+
+To do so navigate to `/etc/mysql/` and `vi my.cnf' to edit it and add the following to each respective section by inserting text, which you can do by using the <kbd>i</kbd> button on your keyboard:
+```
+[client]
+default-character-set = utf8mb4
+
+[mysqld]
+character-set-client-handshake = FALSE
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+
+[mysql]
+default-character-set = utf8mb4
+```
+Once that has been inserted, you can escape this insertion mode by pressing the <kbd>esc</kbd> key. And to save the file press and hold <kbd>shift</kbd> and punch in twice <kbd>z</kbd>.
+
+You have just converted your database for funky character sets.
+
+We need to add the right structure to the database by creating a database Name and a series of tables with their respective columns... sounds crazy right? Conveniently I have set up a file that has all of it ready to go called `schema.sql` which you should be able to see in the repo by typing simply `ls`.
+
+You will only need to run this file once on set up after that your database will have the right structure.
+
+To do so run:
+```
+mysql --user=root -p < schema.sql
+```
+If there is no error messages then you are all good.
+
+Lets protect this new structure by adding or changing the MySQL root password. To do so we need to get into MySQL and do it from there. But to get into MySQL we need to check that the MySQL local server is running and to do so you can run:
+
+```
+sudo service mysql status
+```
+if the result is `* MySQL running (12345)` then you are good! Other you will need to start it up by running:
+```
+sudo service mysql start
+```
+And at that point you should get the following response:
+```
+* MySQL running (12345)
+```
+If you get anything else, then you are going to have to go through the interweb and troubleshoot your error.
+
+Now say that all went well, in terminal of your local repo, if you have no macbook password on your machine, type in:
+
+```
+mysql --user=root -p
+```
+which should take you into the MySQL! Where you will see something like:
+
+```
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 123
+Server version: 5.6.15 MySQL Community Server (GPL)
+
+Copyright (c) 2000, 2013, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> 
+```
+
+Now you should be inside the MySQL if everything went well. If that is the case you will need to run the following commands one line at a time and changing the `new-password` to the password you want your MySQL to have:
+```
+update user set Password=PASSWORD('new-password') where user='root';
+flush privileges;
+exit;
+```
+You have just successfully added a root password to your MySQL!
+
+Lets verify that it worked properly.
+
+Go into your MySQL database again but this time by typing: 
+```
+mysql -u root -p fancrawl
+```
+It will prompt you for your MySQL root password and if you entered it right you will be inside MySQL directly into the fancrawl database.
+
+Lets see that our tables are there. To do so type `show tables;` and you should get something like this:
+```
++--------------------+
+| Tables_in_fancrawl |
++--------------------+
+| access_right       |
+| beta_followers     |
+| s_followed_by      |
+| s_following        |
++--------------------+
+```
+If that is the case then you successfully set up your database!
+
+One last step, currently FanCrawl uses an access_right table to check who can use it or not. And right now it is empty so no one can use it. You will need both your Instagram User Name and ID for security. You can find your Instagram User Name from within Instagram when you press the edit your profile button and is located right under your full name, and to look your ID up please do so from this website http://jelled.com/instagram/lookup-user-id 
+
+Now that you have your own data lets insert it into the access_right table.
+
+Still within MySQL type in:
+```
+insert into access_right SET fancrawl_username = 'your_user_name', fancrawl_instagram_id = 12345678;
+```
+And press return and if there is no error messages then you have successfully inserted those info in the table. You can check it by running:
+```
+select * from access_right;
+```
+And hopefully see your User Name and ID in there.
+
+Type `exit` to get out of MySQL. And you should be done with your local MySQL setup!
+
 
 ---
 ##Server side environment variables
@@ -130,9 +277,12 @@ FANCRAWLCLIENTID=abc123efg456hij789klm...
 FANCRAWLCLIENTSECRET=abc123efg456hij789klm...
 INSURIREDIRECT='http://your_domain/auth/instagram/callback'
 MYSQLPASSWORD='password_used_for_mysql'
-LOCALIP='127.0.0.1'
+LOCALIP='123.45.67.89'
 PORT=1234
 ```
+
+NOTE: The LOCALIP should be your server fixed IP address.
+
 Once you are done press <kbd>esc</kbd> key and <kbd>shift</kbd> + <kbd>z</kbd> twice to get back out of the file.
 
 Once you have done so reinitiate the file by running:
@@ -157,6 +307,8 @@ echo $INSURIREDIRECT
 echo $PORT
 ```
 *To get: 1234*
+
+You get the gist...
 
 If you do get these results then you have successfully set up your environmental variables.
 
