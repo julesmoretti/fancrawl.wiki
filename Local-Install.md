@@ -74,8 +74,8 @@ Go on and complete the process. And you should be at this point be given somethi
 
 CLIENT INFO | &nbsp;
 :---|---
-CLIENT ID|	5a7b2fbbe5b948970765b1a780613b67
-CLIENT SECRET|	b79ab6f451428aae878bf5884be50b3e
+CLIENT ID|	abc123efg456hij789klm...
+CLIENT SECRET|	abc123efg456hij789klm...
 WEBSITE URL|	http://localhost:3000
 REDIRECT URI|	http://localhost:3000/auth/instagram/callback
 
@@ -116,8 +116,8 @@ Using your arrow keys if you go to the bottom of the bottom of the file, you wil
 
 And type in bellow everything:
 ```
-export FANCRAWLCLIENTID=5a7b2fbbe5b948970765b1a780613b67
-export FANCRAWLCLIENTSECRET=b79ab6f451428aae878bf5884be50b3e
+export FANCRAWLCLIENTID=abc123efg456hij789klm...
+export FANCRAWLCLIENTSECRET=abc123efg456hij789klm...
 export INSURIREDIRECT='http://localhost:3000/auth/instagram/callback'
 export MYSQLPASSWORD='password_used_for_mysql'
 export LOCALIP='127.0.0.1'
