@@ -116,8 +116,8 @@ Using your arrow keys if you go to the bottom of the bottom of the file, you wil
 
 And type in bellow everything:
 ```
-export FANSCAPECLIENTID=5a7b2fbbe5b948970765b1a780613b67
-export FANSCAPECLIENTSECRET=b79ab6f451428aae878bf5884be50b3e
+export FANCRAWLCLIENTID=5a7b2fbbe5b948970765b1a780613b67
+export FANCRAWLCLIENTSECRET=b79ab6f451428aae878bf5884be50b3e
 export INSURIREDIRECT='http://localhost:3000/auth/instagram/callback'
 export MYSQLPASSWORD='password_used_for_mysql'
 export LOCALIP='127.0.0.1'
@@ -135,8 +135,10 @@ You should see something like:
 The magic happens on port 3000
 style.css overwritten
 ```
-If not then you are going to have to search for error messages as it could be anything.
+NOTE right now we are only watching for scss filetype changes in the folder views/css. Which means that every time you modify that file and save it will automatically restart nodemon server.js which is very neat if you are doing some mods!
 
-If so then open your browser and type http://localhost:3000
+If you do not see the message above then you are going to have to search for error messages as it could be pretty much anything.
+
+If  you do see the proper message then open your browser and type http://localhost:3000
 
 And you should have it!
