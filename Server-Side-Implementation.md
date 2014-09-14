@@ -422,7 +422,7 @@ npm install -g pm2
 ```
 Once installed navigate to the server directory in our case `/var/www/fancrawl.io` and run:
 ```
-pm2 start server.js --watch -i max
+pm2 start server.js -i max --name "FanCrawl" --watch
 ```
 This should start your server and keep it going while watching for changes from GitHub.
 
