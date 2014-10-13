@@ -227,10 +227,12 @@ Keep this page open for the next steps as you will need the Client ID and Client
 ####Local environmental variable implementation of client and secret key
 Client ID and Client secret are precious information that you only want to keep to yourself. So we do not want those to be public or recorded on GitHub for others to see... Therefore to do so we have something called Environmental Variables that can live locally and on your server to!
 
-We are going to implement 5 Environmental Variables. You will see that the `app/instagramUtils.js` file contains 5 of those as:
+We are going to implement 7 Environmental Variables. You will see that the `app/instagramUtils.js` file contains 7 of those as:
 ```
 process.env.FANCRAWLCLIENTSECRET
 process.env.FANCRAWLCLIENTID
+process.env.FANCRAWLEMAIL
+process.env.FANCRAWLEMAILPASS
 process.env.INSURIREDIRECT
 process.env.MYSQLPASSWORD
 process.env.LOCALIP
