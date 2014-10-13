@@ -263,6 +263,8 @@ And type in bellow everything:
 ```
 export FANCRAWLCLIENTID=abc123efg456hij789klm...
 export FANCRAWLCLIENTSECRET=abc123efg456hij789klm...
+export FANCRAWLEMAIL='your@emailAddress.com'
+export FANCRAWLEMAILPASS='yourEmailPassword'
 export INSURIREDIRECT='http://localhost:3000/auth/instagram/callback'
 export MYSQLPASSWORD='password_used_for_mysql'
 export LOCALIP='127.0.0.1'
