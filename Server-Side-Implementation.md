@@ -275,6 +275,8 @@ You are now editing the environment file. To edit the text press **i** key and a
 ```
 FANCRAWLCLIENTID=abc123efg456hij789klm...
 FANCRAWLCLIENTSECRET=abc123efg456hij789klm...
+FANCRAWLEMAIL='your@emailAddress.com'
+FANCRAWLEMAILPASS='emailpassword'
 INSURIREDIRECT='http://your_domain/auth/instagram/callback'
 MYSQLPASSWORD='password_used_for_mysql'
 LOCALIP='123.45.67.89'
