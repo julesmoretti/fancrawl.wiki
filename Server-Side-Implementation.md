@@ -436,6 +436,13 @@ Or to see it live use:
 ```
 $ pm2 monit
 ```
+
+One last thing... pm2 will not start up if the Digital Ocean server gets rebooted. So to make sure that it does load up on the server shut down or restart run the following:
+
+```
+sudo env PATH=$PATH:/usr/local/bin pm2 startup ubuntu -u root
+```
+
 And you should be good to go!
 
 ---
