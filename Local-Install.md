@@ -62,6 +62,80 @@ This will download all the dependencies after you typed in your root password.
 If you do not have the root password try simply `npm i`.
 
 ####Setting up a local MySQL database
+Perhaps this is your first time running MySql on your machine. If so here are a few steps to install MySql on your machine locally.
+
+For mac users, go to the following link ["MySQL download page"](http://dev.mysql.com/downloads/mysql/) and go through registrations etc...
+
+Once you have downloaded the file, install it on your machine.
+
+You can now start it up by opening a terminal, and typing: 'sudo /Library/StartupItems/MySQLCOM/MySQLCOM start' and entering in your password if it asks.
+
+You will need to do a couple more things in order to make life easier. See, when you open a terminal and type:
+
+```
+mysql
+```
+
+It's going to tell you that it can't find that command. This is because the shell doesn't know where to look for it yet. If you're only going to be playing around with it once, and only once, you can type these commands into the terminal one at a time:
+
+```
+alias mysql=/usr/local/mysql/bin/mysql
+alias mysqladmin=/usr/local/mysql/bin/mysqladmin
+```
+
+This will make it start working, however the second you close terminal, it's going to forget again where `mysql` and `mysqladmin` are.
+
+As a more long term solution, we're going to edit your PATH.
+
+Every time you open terminal, it goes through a couple of files to set things up the way you like it. Every time you open terminal it refers to these files, so if you set it up once it will always know where to look for MySQL. That's what we're going to do next, tell it (in a permanent way) that mysql exists, and where it lives.
+
+First, open up Terminal and type:
+
+```
+cd
+```
+
+Then press enter. This just gets you to your home folder (if you aren't already there.) Now type:
+
+```
+open .profile
+```
+
+Press enter. There's a good chance it's going to give you an error message, but that's ok too. If it does, enter the next command:
+
+```
+touch .profile
+```
+
+Then go back and try the open .profile line again. It should create a file called .profile, and then open it in textedit. If you were able to just open it, there are probably some lines of text here, but if not it will just be blank. You can ignore any text that is already there, and copy in the next lines:
+
+```
+export PATH=${PATH}/usr/local/mysql/bin/
+```
+
+The only space should be the one after export and before PATH. If there is another space somewhere, it won't work.
+
+Now use can access your MySQL by typing `mysql -u root -p ` if asked for a password just press <kbd>return</kbd> since we have not set any password.
+
+Now you should see something like:
+```
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 22
+Server version: 5.6.23 MySQL Community Server (GPL)
+
+Copyright (c) 2000, 2015, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> 
+```
+
+You are inside MySQL, type `show databases;` to see some databases, and then `exit` to get out again.
+
 FanCrawl uses a MySQL database to store information from Instagram. The main package has already been downloaded from the dependencies section above, but we need to do a few more things:
  - Secure it further with a better password
  - Change the character sets so that it can take utf8mb4
