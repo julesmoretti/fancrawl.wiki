@@ -134,9 +134,15 @@ Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 mysql> 
 ```
 
-You are inside MySQL, type `show databases;` to see some databases, and then `exit` to get out again.
+You are now inside MySQL, type `show databases;` to see a list of current databases. If you want to drill down further into those database you can type 'use databaseName;' where databaseName is the name of the desired database you want to look into. Once you are inside the specific dataBase you can look up the tables for that one by typing 'show tables;'.
 
-FanCrawl uses a MySQL database to store information from Instagram. The main package has already been downloaded from the dependencies section above, but we need to do a few more things:
+And so on...
+
+ To get out of MySQL simply type `exit` and <kbd>return</kbd> to get out and back into the terminal.
+
+<hr>
+
+FanCrawl uses a MySQL database to store information from Instagram. The main package to hook FanCrawl node.js to MySQL has already been downloaded from the dependencies section above using 'npm install', but we need to do a few more things:
  - Secure it further with a better password
  - Change the character sets so that it can take utf8mb4
  - Propagate it with relevant database names and tables to keep the information organized
@@ -175,13 +181,13 @@ You will only need to run this file once on set up after that your database will
 
 To do so run:
 ```
-sudo mysql < schema.sql
+sudo mysql -u root -p < schema.sql
 ```
 or
 ```
-mysql < schema.sql
+mysql -u root -p < schema.sql
 ```
-If there is no error messages then you are all good.
+If there are no error messages then you are all good.
 
 
 Lets protect this new structure by adding or changing the MySQL root password. To do so we need to get into MySQL and do it from there. But to get into MySQL we need to check that the MySQL local server is running and to do so you can run:
