@@ -307,7 +307,7 @@ Keep this page open for the next steps as you will need the Client ID and Client
 ####Local environmental variable implementation of client and secret key
 Client ID and Client secret are precious information that you only want to keep to yourself. So we do not want those to be public or recorded on GitHub for others to see... Therefore to do so we have something called Environmental Variables that can live locally and on your server to!
 
-We are going to implement 7 Environmental Variables. You will see that the `app/instagramUtils.js` file contains 7 of those as:
+We are going to implement 8 Environmental Variables. You will see that the `app/instagramUtils.js` file contains 8 of those as:
 ```
 process.env.FANCRAWLCLIENTSECRET
 process.env.FANCRAWLCLIENTID
@@ -316,6 +316,7 @@ process.env.FANCRAWLEMAILPASS
 process.env.INSURIREDIRECT
 process.env.MYSQLPASSWORD
 process.env.LOCALIP
+process.env.SOCKETPATH
 ```
 In terminal navigate to your user root folder by typing `cd ~` in there if you type `ls -a` you should be able to see a file called **.zshrc**
 
@@ -349,6 +350,7 @@ export INSURIREDIRECT='http://localhost:3000/auth/instagram/callback'
 export MYSQLPASSWORD='password_used_for_mysql'
 export LOCALIP='127.0.0.1'
 export LOCAL='LOCAL'
+export SOCKETPATH='/tmp/mysql.sock'
 ```
 Once you are done we need to escape the insert mode by pressing the <kbd>esc</kbd> key. Now to save the file press and hold <kbd>shift</kbd> and punch in twice <kbd>z</kbd> repeatedly and you should be back out of the file and into your terminal.
 
