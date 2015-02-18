@@ -281,6 +281,7 @@ INSURIREDIRECT='http://your_domain/auth/instagram/callback'
 MYSQLPASSWORD='password_used_for_mysql'
 LOCALIP='123.45.67.89'
 PORT=1234
+SOCKETPATH='/var/run/mysqld/mysqld.sock'
 ```
 
 NOTE: The LOCALIP should be your server fixed IP address.
