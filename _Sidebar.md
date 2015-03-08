@@ -13,3 +13,5 @@
 ###Miscellaneous###
  - [FAQ](FAQ) - Frequently Asked Questions
  - [Screenshots](Screenshots) - Collection of screenshots demonstrating some of features
+ - [Revisions](Revisions) - List all the changes done so far
+ - [TODO](TODO) - List of functionalities to add to FanCrawl
