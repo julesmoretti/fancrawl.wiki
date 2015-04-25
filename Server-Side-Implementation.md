@@ -454,4 +454,29 @@ Back up your mysql database frequently using:
 mysqldump -u root -p fancrawl > backup_name.sql
 ```
 
+to restore it:
+
+```
+mysql -u root -p
+```
+
+If database exist already drop it:
+
+```
+DROP DATABASE fancrawl;
+```
+
+Then recreate it:
+
+```
+CREATE DATABASE fancrawl;
+```
+
+Get out of mysql `exit`
+
+and run:
+
+```
+mysql -u root -p fancrawl < backup_name.sql 
+```
 Same thing with your droplet.
