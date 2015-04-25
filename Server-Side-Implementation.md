@@ -105,12 +105,10 @@ And your done it should be on your server!
 Your server currently has a git repo that has pushed to your www folder the repo files over, but none of the dependencies are there.
 
 In order to get the dependencies to be deployed you will need to install npm by running the following command:
-```
-apt-get install npm
-apt-get install node
-apt-get install nodejs
-apt-get install nodejs-legacy
-```
+`apt-get install npm`
+`apt-get install node`
+`apt-get install nodejs`
+`apt-get install nodejs-legacy`
 Once npm has been successfully installed in **/var/www/fancrawl.io** folder run the following command:
 ```
 npm i
@@ -128,9 +126,9 @@ Since we are using Ubuntu, we will have to install MySQL for that platform.
 So first thing we do is SSH into our server by running in terminal `ssh root@123.45.67.89` at which point we will be inside our server. And in there we will type the following:
 
 ```
-aptitude install mysql-server mysql-client
+sudo apt-get install mysql-server
 ```
-This will install both the mysql server and client for you to run MySQL.
+This will install both the mysql server and client for you to run MySQL. Do not put any password in at this point.
 
 Once that is done navigate to your repo's directory and in there you can check the status of it by running:
 ```
@@ -176,9 +174,24 @@ You will only need to run this file once on set up after that your database will
 
 To do so run:
 ```
-mysql --user=root -p < schema.sql
+mysql -u root -p < schema.sql
 ```
 If there is no error messages then you are all good.
+
+Now having to type your root password can be a pain so lets automate that.
+
+```
+vi .my.cnf
+```
+And insert into this file
+
+```
+[client]
+user=root
+password=your_root_password
+```
+
+This means that the command above `mysql -u root -p < schema.sql` could have been typed as `mysql < schema.sql` without having to type the password.
 
 Lets protect this new structure by adding or changing the MySQL root password. To do so we need to get into MySQL and do it from there. But to get into MySQL we need to check that the MySQL local server is running and to do so you can run:
 
@@ -198,8 +211,12 @@ If you get anything else, then you are going to have to go through the interweb 
 Now say that all went well, in terminal of your local repo, if you have no macbook password on your machine, type in:
 
 ```
-mysql --user=root -p
+mysql -u root -p mysql
 ```
+
+With nothing for the password.
+
+
 which should take you into the MySQL! Where you will see something like:
 
 ```
@@ -246,23 +263,6 @@ Lets see that our tables are there. To do so type `show tables;` and you should 
 +--------------------+
 ```
 If that is the case then you successfully set up your database!
-
-One last step, currently FanCrawl uses an access_right table to check who can use it or not. And right now it is empty so no one can use it. You will need both your Instagram User Name and ID for security. You can find your Instagram User Name from within Instagram when you press the edit your profile button and is located right under your full name, and to look your ID up please do so from this website http://jelled.com/instagram/lookup-user-id 
-
-Now that you have your own data lets insert it into the access_right table.
-
-Still within MySQL type in:
-```
-insert into access_right SET fancrawl_username = 'your_user_name', fancrawl_instagram_id = 12345678;
-```
-And press return and if there is no error messages then you have successfully inserted those info in the table. You can check it by running:
-```
-select * from access_right;
-```
-And hopefully see your User Name and ID in there.
-
-Type `exit` to get out of MySQL. And you should be done with your local MySQL setup!
-
 
 ---
 ##Server side environment variables
@@ -413,8 +413,8 @@ source ~/.profile
 Then to check which version is available run `nvm ls-remote`.
 To install and use the latest version run:
 ```
-nvm install 0.11.13
-nvm use 0.11.13
+nvm install 0.12.2
+nvm use 0.12.2
 ```
 And you can always check the version currently used by using `node -v` or if you need to list the various nodes run `nvm ls`
 
@@ -447,3 +447,11 @@ sudo env PATH=$PATH:/usr/local/bin pm2 startup ubuntu -u root
 And you should be good to go!
 
 ---
+
+Back up your mysql database frequently using:
+
+```
+mysqldump -u root -p fancrawl > backup_name.sql
+```
+
+Same thing with your droplet.
