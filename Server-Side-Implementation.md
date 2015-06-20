@@ -172,6 +172,8 @@ We need to add the right structure to the database by creating a database Name a
 
 You will only need to run this file once on set up after that your database will have the right structure.
 
+Go back to `/var/www/fancrawl.io/`
+
 To do so run:
 ```
 mysql -u root -p < schema.sql
@@ -181,7 +183,7 @@ If there is no error messages then you are all good.
 Now having to type your root password can be a pain so lets automate that.
 
 ```
-vi .my.cnf
+vi ~/.my.cnf
 ```
 And insert into this file
 
