@@ -239,8 +239,8 @@ mysql>
 
 Now you should be inside the MySQL if everything went well. If that is the case you will need to run the following commands one line at a time and changing the `new-password` to the password you want your MySQL to have:
 ```
-update user set Password=PASSWORD('new-password') where user='root';
-flush privileges;
+UPDATE mysql.user SET authentication_string=PASSWORD('my-new-password') WHERE USER='root';
+FLUSH PRIVILEGES;
 exit;
 ```
 You have just successfully added a root password to your MySQL!
